@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeffrey | Official Site</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { gold: '#ffcc00', chrome: 'rgba(255, 255, 255, 0.4)' },
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #000; color: #fff; scroll-behavior: smooth; overflow-x: hidden; }
+        
+        /* Ambient Background */
+        .stars-container { position: fixed; inset: 0; z-index: -2; background: radial-gradient(circle at center, #0a0a0a 0%, #000 100%); }
+        .stars { position: absolute; width: 2px; height: 2px; background: white; border-radius: 50%; animation: move-stars 100s linear infinite; }
+        @keyframes move-stars { from { transform: translateY(0); } to { transform: translateY(-2000px); } }
+        .cloud { position: fixed; width: 600px; height: 600px; background: radial-gradient(circle, rgba(255, 204, 0, 0.2) 0%, transparent 70%); z-index: -1; filter: blur(100px); animation: drift 30s infinite alternate; }
+        @keyframes drift { from { transform: translate(-10%, -10%); } to { transform: translate(20%, 20%); } }
+        
+        /* THE 'ULTRA-GLASSY' UI SIGNATURE */
+        .glass-morphism, input, textarea, button {
+            background: rgba(20, 20, 20, 0.5); /* Heavier glass base */
+            backdrop-filter: blur(40px); /* Intensely blurry background */
+            -webkit-backdrop-filter: blur(40px);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.8);
+            border: 1px solid rgba(255, 255, 255, 0.05); /* Minimal base border */
+        }
+
+        /* SPECULAR CHROME/LIGHT EDGE (The 'light on the edges' look) */
+        .glass-morphism::before, input::before, textarea::before, button::before {
+            content: '';
+            position: absolute;
+            top: 1px; left: 1px; right: 1px; height: 4px; /* Chrome top border */
+            background: linear-gradient(90deg, transparent, var(--chrome), var(--chrome), transparent);
+            border-radius: inherit;
+            opacity: 0.9;
+            z-index: 10;
+        }
+
+        /* Hero Slideshow */
+        .hero-slideshow { position: absolute; inset: 0; z-index: 0; }
+        /* 1. Change the total duration to 45s */
+.slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transform: scale(1.1);
+    animation: slide-anim 45s infinite; /* Updated to 45s */
+}
+
+/* 2. Set the delays for all 9 slides (5s intervals) */
+.slide:nth-child(1) { background-image: url('img1.jpeg'); animation-delay: 0s; }
+.slide:nth-child(2) { background-image: url('img2.jpeg'); animation-delay: 5s; }
+.slide:nth-child(3) { background-image: url('img3.jpeg'); animation-delay: 10s; }
+.slide:nth-child(4) { background-image: url('img4.jpeg'); animation-delay: 15s; }
+.slide:nth-child(5) { background-image: url('img5.webp'); animation-delay: 20s; }
+.slide:nth-child(6) { background-image: url('img6.webp'); animation-delay: 25s; }
+.slide:nth-child(7) { background-image: url('img7.webp'); animation-delay: 30s; }
+.slide:nth-child(8) { background-image: url('img8.webp'); animation-delay: 35s; }
+.slide:nth-child(9) { background-image: url('img9.webp'); animation-delay: 40s; }
+
+/* 3. Adjust the Keyframes for 9 slides */
+/* Since we have more slides, each slide's "visible" time is a smaller % of 45s */
+@keyframes slide-anim {
+    0% { opacity: 0; transform: scale(1.1); }
+    2% { opacity: 0.6; }  /* Fade in fast */
+    11% { opacity: 0.6; } /* Stay visible (~5 seconds) */
+    13% { opacity: 0; transform: scale(1); } /* Fade out */
+    100% { opacity: 0; }
+}
+    
+
+        /* Ajax Handling */
+        [data-fs-success] { display: none; color: #ffcc00; font-weight: bold; padding: 1.5rem; border-radius: 1.5rem; margin-bottom: 2rem; background: rgba(255,204,0,0.1); border: 2px solid rgba(255, 204, 0, 0.4); text-shadow: 0 0 10px rgba(255,204,0,0.5); }
+        .fs-succeeded [data-fs-success] { display: block; }
+    </style>
+</head>
+<body class="antialiased font-sans">
+
+    <div class="stars-container"><div id="star-field"></div></div>
+    <div class="cloud"></div>
+    <div class="cloud" style="animation-delay: -5s; right: -20%; bottom: -20%; opacity: 0.15; background: radial-gradient(circle, var(--chrome) 0%, transparent 70%);"></div>
+
+    <nav class="sticky top-0 z-50 w-full px-6 py-6 backdrop-blur-3xl border-b border-white/5">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <img src="logo1.png" alt="Jaafar" class="h-10 filter brightness-200 drop-shadow-[0_0_15px_#ffcc00]">
+            <div class="flex gap-10 text-[11px] uppercase tracking-[0.4em] font-extrabold text-gray-500">
+                <a href="#home" class="hover:text-gold transition">Home</a>
+                <a href="#contact" class="hover:text-gold transition text-white border-b-2 border-gold">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-6 py-12 space-y-16">
+        
+        <section id="home" class="glass-morphism rounded-[3.5rem] overflow-hidden relative min-h-[550px] flex items-end p-8 md:p-20">
+            <div class="hero-slideshow">
+                <div class="slide"></div>
+                <div class="slide"></div>
+                <div class="slide"></div>
+                <div class="slide"></div>
+                <div class="slide"></div>
+                <div class="slide"></div>
+                <div class="slide"></div>
+                <div class="slide"></div>
+                <div class="slide"></div>
+                
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent z-10"></div>
+            <div class="relative z-20 max-w-xl">
+                <span class="text-gold text-[10px] font-bold uppercase tracking-[0.4em] mb-6 block drop-shadow-[0_0_10px_#ffcc00]">Official Portal</span>
+                <h2 class="text-7xl md:text-9xl font-extrabold mb-8 leading-none">Meet <span class="text-gold italic">Jaafar.</span></h2>
+                <p class="text-gray-300 text-lg leading-relaxed font-light">Experience the future of artistry. A unique connection between the legend and the legacy.</p>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+            <div class="lg:col-span-2 glass-morphism rounded-[3rem] p-12 relative">
+                <div class="absolute top-0 right-0 h-24 w-24 border-[30px] border-chrome/5 rounded-full filter blur-xl"></div>
+                <h3 class="text-4xl font-bold tracking-tighter mb-10 uppercase">Latest <span class="text-gold">Feed</span></h3>
+                <div class="space-y-10">
+                    <div class="group cursor-pointer p-6 rounded-2xl hover:bg-white/5 transition">
+                        <span class="text-gold text-[10px] font-bold">DECEMBER 2025</span>
+                        <h4 class="text-2xl font-bold mt-1 group-hover:text-gold transition">Upcoming Project X Updates</h4>
+                        <p class="text-base text-gray-500 mt-2">Major announcement regarding the 2026 World Tour.</p>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="glass-morphism rounded-[3rem] p-12 flex flex-col justify-between border-t-4 border-t-gold/50">
+                <div>
+                    <p class="text-gold text-[10px] font-extrabold uppercase tracking-widest mb-4">Availability</p>
+                    <h3 class="text-4xl font-bold mb-3">Live Now</h3>
+                    <p class="text-gray-500 text-sm">Accepting global inquiries for Q3 2026.</p>
+                </div>
+                <div class="pt-10 border-t border-white/5">
+                    <p class="text-sm text-gray-400 italic font-light">"The stage is just the beginning."</p>
+                </div>
+            </aside>
+        </div>
+
+        <section id="contact" class="glass-morphism rounded-[3.5rem] p-10 md:p-24 text-center relative overflow-hidden">
+            <div class="absolute -top-1/2 -right-1/2 h-full w-full bg-radial-gradient(circle, var(--chrome) 0%, transparent 80%) opacity-10 filter blur-3xl"></div>
+            <div class="max-w-xl mx-auto space-y-10 relative z-10">
+                <h2 class="text-6xl font-black italic uppercase tracking-tighter">GET IN TOUCH</h2>
+                
+                <div data-fs-success>Message sent successfully to management!</div>
+                
+                <form id="contact-form" class="space-y-6 text-left">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <input type="text" name="name" placeholder="Name" required class="w-full bg-black/50 border border-white/5 rounded-2xl p-6 outline-none focus:border-gold transition">
+                        <input type="email" name="email" placeholder="Email" required class="w-full bg-black/50 border border-white/5 rounded-2xl p-6 outline-none focus:border-gold transition">
+                    </div>
+                    <textarea name="message" placeholder="Message" rows="5" required class="w-full bg-black/50 border border-white/5 rounded-2xl p-6 outline-none focus:border-gold transition resize-none"></textarea>
+                    
+                    <button type="submit" data-fs-submit-btn class="w-full py-6 bg-gold text-black font-black uppercase tracking-widest rounded-3xl hover:shadow-[0_0_50px_rgba(255,204,0,0.6)] transition-all">
+                        Submit Inquiry
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="max-w-6xl mx-auto px-6 pb-20 mt-16">
+        <div class="glass-morphism rounded-[2.5rem] p-10 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-center md:text-left">
+                <img src="logo1.png" alt="Jaafar" class="h-8 mb-4 filter brightness-200" style="margin-left: 90px;">
+                <p class="text-[10px] text-gray-600 font-bold uppercase tracking-[0.4em]">&copy; 2026 Jaafar Management</p>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-10">
+                <a href="#" class="group flex items-center gap-3">
+                    <i class="fab fa-instagram text-gold group-hover:scale-125 transition"></i>
+                    <span class="text-xs font-bold tracking-widest text-gray-500 group-hover:text-white transition">INSTAGRAM</span>
+                </a>
+                <a href="#" class="group flex items-center gap-3">
+                    <i class="fab fa-facebook-f text-gold group-hover:scale-125 transition"></i>
+                    <span class="text-xs font-bold tracking-widest text-gray-500 group-hover:text-white transition">FACEBOOK</span>
+                </a>
+                <a href="#" class="group flex items-center gap-3">
+                    <i class="fab fa-youtube text-gold group-hover:scale-125 transition"></i>
+                    <span class="text-xs font-bold tracking-widest text-gray-500 group-hover:text-white transition">YOUTUBE</span>
+                </a>
+                <a href="#" class="group flex items-center gap-3">
+                    <i class="fab fa-tiktok text-gold group-hover:scale-125 transition"></i>
+                    <span class="text-xs font-bold tracking-widest text-gray-500 group-hover:text-white transition">TIKTOK</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Generated Ambient Accents
+        const field = document.getElementById('star-field');
+        for (let i = 0; i < 150; i++) {
+            const star = document.createElement('div');
+            star.className = 'stars';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 2000 + 'px';
+            star.style.opacity = Math.random();
+            field.appendChild(star);
+        }
+    </script>
+    <script>
+      // Formspree AJAX
+      window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+      formspree('initForm', { formElement: '#contact-form', formId: 'mjgjqojq' });
+    </script>
+    <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+</body>
+</html>
